@@ -89,7 +89,7 @@ body {
   border-radius: var(--r-sm);
   padding: 10px 14px;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--mid);
   cursor: pointer;
@@ -100,17 +100,16 @@ body {
 }
 .nav-terug:active { background: var(--bg2); border-color: var(--sub); }
 .nav-terug-pijl { font-size: 18px; }
-.nav-terug-tekst { font-size: 16px; }
+.nav-terug-tekst { font-size: 18px; }
 
 .nav-logo {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   color: var(--actie);
   line-height: 1;
 }
-.nav-logo span { color: var(--label); }
 .nav-sub {
-  font-size: 13px;
+  font-size: 18px;
   color: var(--sub);
   margin-top: 2px;
   font-weight: 500;
@@ -198,10 +197,9 @@ body {
 }
 
 .sectie-label {
-  font-size: 11px;
+  font-size: 18px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .1em;
+  letter-spacing: .02em;
   color: var(--label);
 }
 
@@ -248,30 +246,24 @@ body {
   background: var(--actie);
   color: var(--wit);
   border-radius: 50px;
-  padding: 14px 28px;
+  padding: 0 32px;
+  min-height: 56px;
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   box-shadow: 0 4px 24px rgba(0,87,184,.5);
-  animation: puls 2.2s ease infinite;
   transition: transform .18s;
 }
 .video-container:active .video-play-knop { transform: scale(.95); }
-
-@keyframes puls {
-  0%   { box-shadow: 0 4px 24px rgba(0,87,184,.5), 0 0 0 0 rgba(0,87,184,.35); }
-  60%  { box-shadow: 0 4px 24px rgba(0,87,184,.5), 0 0 0 18px rgba(0,87,184,0); }
-  100% { box-shadow: 0 4px 24px rgba(0,87,184,.5), 0 0 0 0 rgba(0,87,184,0); }
-}
 
 .video-duur {
   position: absolute;
   bottom: 12px; right: 14px;
   background: rgba(0,0,0,.72);
   color: var(--wit);
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 6px;
   letter-spacing: .02em;
 }
@@ -291,7 +283,7 @@ body {
   gap: 8px;
 }
 .video-footer-tekst {
-  font-size: 14px;
+  font-size: 18px;
   color: var(--sub);
   font-weight: 500;
   line-height: 1.4;
@@ -334,7 +326,7 @@ body {
   background: var(--actie);
   color: var(--wit);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -413,34 +405,30 @@ body {
 .modaal-bg {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.7);
+  background: var(--wit);
   z-index: 500;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: var(--s3);
   opacity: 0;
   pointer-events: none;
   transition: opacity .3s ease;
-  backdrop-filter: blur(4px);
 }
 .modaal-bg.aan { opacity: 1; pointer-events: all; }
 
 .modaal-kaart {
   background: var(--wit);
-  border-radius: var(--r-lg);
   width: 100%;
-  max-width: 380px;
-  overflow: hidden;
-  transform: translateY(20px) scale(.97);
-  transition: transform .3s ease;
-  box-shadow: 0 24px 64px rgba(0,0,0,.3);
+  max-width: 560px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
-.modaal-bg.aan .modaal-kaart { transform: none; }
 
 .modaal-top {
   background: var(--groen);
-  padding: var(--s5) var(--s3) var(--s4);
+  padding: var(--s6) var(--s3) var(--s4);
   text-align: center;
 }
 .modaal-vinkje {
@@ -461,20 +449,21 @@ body {
   line-height: 1.2;
 }
 .modaal-sub {
-  color: rgba(255,255,255,.85);
-  font-size: 17px;
+  color: var(--wit);
+  font-size: 20px;
   margin-top: var(--s1);
   line-height: 1.5;
 }
 
 .modaal-body {
   padding: var(--s3);
+  flex: 1;
 }
 .modaal-info {
   background: var(--groen-bg);
   border-radius: var(--r-sm);
-  padding: var(--s2);
-  font-size: 16px;
+  padding: var(--s3) var(--s2);
+  font-size: 20px;
   color: var(--groen);
   font-weight: 500;
   line-height: 1.5;
@@ -501,6 +490,17 @@ body {
 }
 .modaal-sluit:active { background: var(--bg2); border-color: var(--sub); }
 
+.disclaimer {
+  margin: 0 var(--s3) var(--s5);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--mid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
 /* ═══ FADE IN ANIMATIES ═══ */
 @keyframes omhoog {
   from { opacity:0; transform:translateY(20px); }
@@ -526,7 +526,7 @@ body {
 
 <!-- NAVIGATIE -->
 <nav class="nav">
-  <button class="nav-terug" onclick="history.back()">
+  <button class="nav-terug" onclick="gaTerug()">
     <span class="nav-terug-pijl">←</span>
     <span class="nav-terug-tekst">Terug</span>
   </button>
@@ -539,10 +539,9 @@ body {
 <!-- HERO -->
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">✅ RIVM-erkende oefeningen</div>
     <span class="hero-icoon">🦵</span>
     <h1 class="hero-naam">Beenpers</h1>
-    <p class="hero-doel">Versterkt uw beenspieren. Goed voor uw balans en de preventie van vallen.</p>
+    <p class="hero-doel">Deze machine traint de spieren van uw benen.</p>
   </div>
 </div>
 
@@ -628,21 +627,23 @@ body {
 <!-- HULPKNOP -->
 <div class="hulp-sectie">
   <button class="hulp-knop" onclick="roepHulp()">
-    🙋 Ik wil graag hulp van de instructeur
+    🙋 Ik wil graag hulp
   </button>
 </div>
 
+<p class="disclaimer">Voelt u zich niet goed of twijfelt u? Stop en vraag een medewerker. Deze uitleg vervangt geen advies van uw huisarts of fysiotherapeut.</p>
+
 <!-- MODAAL BEVESTIGING -->
-<div class="modaal-bg" id="modaal" onclick="sluitModaal(event)">
+<div class="modaal-bg" id="modaal" role="dialog" aria-modal="true" aria-labelledby="modaal-titel">
   <div class="modaal-kaart">
     <div class="modaal-top">
-      <div class="modaal-vinkje">✅</div>
-      <div class="modaal-titel">De instructeur is gewaarschuwd!</div>
-      <div class="modaal-sub">Hij of zij komt zo snel mogelijk naar u toe.</div>
+      <div class="modaal-vinkje">🙋</div>
+      <div class="modaal-titel" id="modaal-titel">Vraag nu hulp</div>
+      <div class="modaal-sub">Dit scherm waarschuwt niemand. Roep of zwaai zelf.</div>
     </div>
     <div class="modaal-body">
       <div class="modaal-info">
-        🕐 &nbsp;Blijf rustig zitten bij het apparaat.<br>De instructeur komt eraan.
+        Steek uw hand op of roep een medewerker.<br>Blijf rustig zitten bij het apparaat.
       </div>
       <button class="modaal-sluit" onclick="sluitModaal()">
         ← Terug naar de oefening
@@ -657,23 +658,27 @@ function speelVideo() {
   c.outerHTML = `
     <div class="video-yt-frame">
       <iframe
-        src="https://www.youtube-nocookie.com/embed/FNTd_mxtWmo?start=60&autoplay=1&mute=0&rel=0&modestbranding=1&playsinline=1"
+        src="https://www.youtube-nocookie.com/embed/FNTd_mxtWmo?start=60&autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen>
       </iframe>
     </div>`;
 }
 
-function roepHulp() {
-  document.getElementById('modaal').classList.add('aan');
-  // Scroll naar boven zodat modaal volledig zichtbaar is
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function gaTerug() {
+  // Na een QR-scan is er geen vorige pagina: ga dan naar het overzicht.
+  var zelfdeSite = false;
+  try { zelfdeSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (zelfdeSite && history.length > 1) { history.back(); }
+  else { location.href = 'https://mangole-ai.github.io/index.html'; }
 }
 
-function sluitModaal(e) {
-  if (!e || e.target === document.getElementById('modaal') || e.currentTarget === document.querySelector('.modaal-sluit')) {
-    document.getElementById('modaal').classList.remove('aan');
-  }
+function roepHulp() {
+  document.getElementById('modaal').classList.add('aan');
+}
+
+function sluitModaal() {
+  document.getElementById('modaal').classList.remove('aan');
 }
 </script>
 </body>
